@@ -1,0 +1,6 @@
+# torchaudio 2.9+ requires torchcodec on Windows
+torch>=2.0,<2.9
+torchaudio>=2.0,<2.9
+matplotlib>=3.5
+numpy>=1.23
+soundfile>=0.12

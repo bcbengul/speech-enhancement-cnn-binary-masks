@@ -1,0 +1,71 @@
+Device: cpu
+STFT: 16000 Hz, n_fft 512, window 400 (25 ms), hop 200 (12.5 ms)
+
+Utterances: 2703
+C:\Users\bengi\Desktop\speech-enhancement\.venv\Lib\site-packages\torchaudio\_backend\utils.py:213: UserWarning: In 2.9, this function's implementation will be changed to use torchaudio.load_with_torchcodec` under the hood. Some parameters like ``normalize``, ``format``, ``buffer_size``, and ``backend`` will be ignored. We recommend that you port your code to rely directly on TorchCodec's decoder instead: https://docs.pytorch.org/torchcodec/stable/generated/torchcodec.decoders.AudioDecoder.html#torchcodec.decoders.AudioDecoder.
+  warnings.warn(
+Speakers   -> train 28 | val 6 | test 6
+Utterances -> train 1927 | val 393 | test 383
+Speaker-disjoint: VERIFIED
+Parameters: 250,081
+
+Loading ./outputs\masknet_final.pt
+Loaded checkpoint (threshold 0.25)
+
+noise     SNRin   noisy  SpecSub     CNN  oracle     F1
+-------------------------------------------------------
+white         0   -0.00     8.22   10.01   12.62  0.673
+white        10   10.00    14.68   16.86   19.13  0.737
+babble        0   -0.00     1.09    3.17    8.97  0.402
+babble       10   10.00    10.94   12.58   15.32  0.627
+
+talkers    SNRin  IBM pos%  SpecSub     CNN  oracle     F1
+----------------------------------------------------------
+8              0     23.6%     0.55    1.44    8.99  0.396
+8             10     42.4%    10.61   11.57   15.79  0.623
+25             0     17.6%     1.01    3.16    8.77  0.398
+25            10     34.6%    10.98   12.45   15.22  0.628
+
+Speech cells detected :   161455  (60.8% of cells)
+Speech cells missed   :   104060
+Energy captured       : 94.1% of total clean-speech energy
+Median energy ratio   : missed cells are 9.4x weaker
+
+Writing figures...
+  ./outputs\spectrograms.png
+  ./outputs\energy_analysis.png
+
+Searching for a representative demo clip (babble, 0 dB)...
+  idx  1833   SpecSub   2.66 dB   CNN   2.19 dB
+  idx  1851   SpecSub   1.85 dB   CNN   3.12 dB
+  idx  1852   SpecSub   2.75 dB   CNN   3.65 dB
+  idx  1856   SpecSub   2.83 dB   CNN   2.66 dB
+  idx  1864   SpecSub   2.81 dB   CNN   2.38 dB
+  idx  1866   SpecSub   2.55 dB   CNN   3.15 dB
+  idx  1873   SpecSub   2.41 dB   CNN   3.04 dB
+  idx  1875   SpecSub   2.36 dB   CNN   2.42 dB
+  idx  1877   SpecSub   2.62 dB   CNN   2.43 dB
+  idx  1878   SpecSub   1.87 dB   CNN   2.65 dB
+  idx  1882   SpecSub   2.74 dB   CNN   2.81 dB
+  idx  1885   SpecSub   2.32 dB   CNN   3.05 dB
+  idx  1886   SpecSub   1.42 dB   CNN   2.46 dB
+  idx  1887   SpecSub   3.05 dB   CNN   2.76 dB
+  idx  1888   SpecSub   2.25 dB   CNN   2.67 dB
+
+Selected index 1851 (SpecSub 1.85 dB, CNN 3.12 dB)
+
+=== WHITE NOISE, 0 dB ===
+C:\Users\bengi\Desktop\speech-enhancement\.venv\Lib\site-packages\torchaudio\_backend\utils.py:337: UserWarning: In 2.9, this function's implementation will be changed to use torchaudio.save_with_torchcodec` under the hood. Some parameters like format, encoding, bits_per_sample, buffer_size, and ``backend`` will be ignored. We recommend that you port your code to rely directly on TorchCodec's encoder instead: https://docs.pytorch.org/torchcodec/stable/generated/torchcodec.encoders.AudioEncoder
+  warnings.warn(
+2_noisy   SNR = -0.00 dB
+3_specsub   SNR = 7.39 dB
+4_cnn   SNR = 8.67 dB
+5_oracle   SNR = 11.34 dB
+
+=== BABBLE NOISE, 0 dB ===
+2_noisy   SNR = -0.00 dB
+3_specsub   SNR = 1.67 dB
+4_cnn   SNR = 2.52 dB
+5_oracle   SNR = 9.49 dB
+
+Done. Everything is in ./outputs/

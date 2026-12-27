@@ -1,0 +1,18 @@
+# Datasets and environments
+data/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# Generated demo audio and temporary checkpoints (keep outputs/masknet_final.pt and outputs/run_log.txt)
+outputs/demo/
+outputs/live_demo/
+outputs/masknet.pt
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
